@@ -1,0 +1,202 @@
+index.html																		
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Baby ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle, #591638, #160512);
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  padding: 25px;
+  width: 100%;
+}
+
+h1 {
+  color: #ff9bc8;
+  font-size: clamp(25px, 6vw, 38px);
+  text-shadow: 0 0 20px #ff1682;
+}
+
+.name {
+  margin-top: 15px;
+  color: #ffc5df;
+  font-size: 21px;
+}
+
+.heart {
+  font-size: 160px;
+  margin: 20px 0;
+  color: #ff287e;
+  animation: beat 1s infinite;
+  filter: drop-shadow(0 0 25px #ff1682);
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.message {
+  font-size: 17px;
+  color: #ffd1e5;
+  line-height: 1.8;
+  margin: 20px auto;
+  max-width: 400px;
+}
+
+button {
+  border: none;
+  padding: 14px 27px;
+  border-radius: 30px;
+  background: #ff398b;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #ff398b;
+  margin-top: 15px;
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+
+#surprise {
+  display: none;
+  margin-top: 20px;
+  color: #fff0f7;
+  line-height: 1.8;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.falling {
+  position: fixed;
+  top: -30px;
+  color: #ff83ba;
+  pointer-events: none;
+  animation: fall linear forwards;
+  z-index: 1;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>❤️ FOR MY LOVE ❤️</h1>
+
+  <div class="name">
+    hallooww wawaa,<br>
+    my bbyy 💗
+  </div>
+
+  <div class="heart">♥</div>
+
+  <h2 style="color:#ffacd0">
+    I LOVE YOU
+  </h2>
+
+  <div class="message">
+    Haii sayanggg... 🥺❤️<br>
+    Selamat datang di dunia kecil
+    yang isinya cuma ada LOVE
+    dan kamu.
+  </div>
+
+  <button onclick="showLove()">
+    Buka Pesan Cinta ❤️
+  </button>
+
+  <div id="surprise">
+    <h2>💌 Pesan Untukmu 💌</h2>
+
+    Kamu adalah seseorang yang
+    sangat spesial dalam hidupku.
+
+    <br>
+
+    Terima kasih sudah hadir
+    dan menjadi bagian dari
+    cerita indahku.
+
+    <br>
+
+    Aku mungkin tidak selalu
+    sempurna, tetapi aku ingin
+    selalu berusaha membuatmu
+    bahagia.
+
+    <br><br>
+
+    I LOVE YOU SO MUCH,
+    MY BBYY! ❤️😘
+
+    <br><br>
+
+    <b>
+      Dari:<br>
+      orang yang paling kamu sayang ❤️
+    </b>
+  </div>
+
+</div>
+
+<script>
+function showLove() {
+  document.getElementById("surprise").style.display = "block";
+}
+
+// Animasi hujan hati
+function createHeart() {
+  const heart = document.createElement("div");
+
+  heart.className = "falling";
+  heart.innerHTML = Math.random() > 0.5 ? "❤️" : "💗";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 25) + "px";
+  heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 200);
+</script>
+
+</body>
+</html>
